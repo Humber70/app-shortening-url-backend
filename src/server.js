@@ -1,7 +1,12 @@
 import express from 'express'
+import { router } from './routes/route.shorten.js'
+import cors  from 'cors'
 
-const PORT = 8080;
+const PORT = 3000;
 const app = express();
 
+app.use(cors())
+app.use(express.json())
+app.use('/api', router)
 
-app.listen(() => console.info(`server ready in port ${PORT}`));
+app.listen(PORT, () => console.info(`server ready in port ${PORT}`));
