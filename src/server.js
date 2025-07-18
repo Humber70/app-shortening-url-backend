@@ -1,6 +1,6 @@
 import express from 'express'
 import { router } from './routes/route.shorten.js'
-import cors  from 'cors'
+import cors from 'cors'
 
 const PORT = 3000;
 const app = express();
