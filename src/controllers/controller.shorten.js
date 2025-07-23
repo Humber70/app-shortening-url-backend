@@ -7,13 +7,12 @@ const controllerShorten = async (req, res) => {
 
   try {
     const shortenUrl = await serviceShorten(url)
-    if(!shortenUrl) res.json({
-      shortenUrl: {
-        result_url: ':( something went wrong'
-      }
-        
-    })
-    res.json({shortenUrl})
+    if(!shortenUrl.result_url) {
+      res.status(500).json({message: 'error in server'})
+    }
+    else {
+      res.json({shortenUrl})
+    }
 
   } catch (error) {
     console.log('error')
