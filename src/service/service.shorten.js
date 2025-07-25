@@ -1,4 +1,4 @@
-const URL_API_SERVICE = 'https://cleanuri.com/api/v1/shorten'
+const URL_API_SERVICE = process.env.CLEANURI_API_URL; 
 
 const serviceShorten = async (url) => {
 try {
