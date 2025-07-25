@@ -1,8 +1,10 @@
 import express from 'express'
 import { router } from './routes/route.shorten.js'
 import cors from 'cors'
+import dotenv from 'dotenv'
 
-const PORT = 3000;
+dotenv.config()
+const PORT = process.env.PORT;
 const app = express();
 
 app.use(cors())
