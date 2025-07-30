@@ -1,8 +1,7 @@
-const URL_API_SERVICE = process.env.CLEANURI_API_URL; 
 
 const serviceShorten = async (url) => {
 try {
-  const response = await fetch(URL_API_SERVICE, {
+  const response = await fetch(process.env.CLEANURI_API_URL, {
     method: 'POST',
     headers: {'Content-Type': 'application/x-www-form-urlencoded'},
     body: `url=${encodeURIComponent(url)}`
